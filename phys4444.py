@@ -9,7 +9,7 @@ from aiogram.filters import Command, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import Message
-fromaiogram.client.session.aiohttp 
+from aiogram.client.session.aiohttp import AiohttpSession 
 import AiohttpSession
 
 session = AiohttpSession("http://proxy.server:3128")
