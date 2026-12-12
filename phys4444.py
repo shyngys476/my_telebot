@@ -9,6 +9,11 @@ from aiogram.filters import Command, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import Message
+fromaiogram.client.session.aiohttp 
+import AiohttpSession
+
+session = AiohttpSession("http://proxy.server:3128")
+bot = Bot(token="YOUR_BOT_TOKEN", session=session)
 
 # Замените токен на свой от @BotFather (лучше через переменную окружения BOT_TOKEN)
 BOT_TOKEN = os.getenv("BOT_TOKEN", "9105868608:AAGLLboaaxfa0XTU0YLljcy7BTqMyNFtBUY")

@@ -2,8 +2,9 @@
 
 pycharm/
 
-userdata.json
+user_data.json
 
 *.pyc
 
-users.json
+users.json 
+user_data.json
