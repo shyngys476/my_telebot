@@ -1,0 +1,9 @@
+.env
+
+pycharm/
+
+userdata.json
+
+*.pyc
+
+users.json
