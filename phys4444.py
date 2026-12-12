@@ -2,24 +2,22 @@ import asyncio
 import json
 import os
 from pathlib import Path
-from dotenv import load_dotenv
 
 from aiogram import Bot, Dispatcher, F, Router
+from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.filters import Command, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import Message
-from aiogram.client.session.aiohttp import AiohttpSession 
+from dotenv import load_dotenv
 
+BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
 
-session = AiohttpSession("http://proxy.server:3128")
-bot = Bot(token="YOUR_BOT_TOKEN", session=session)
-
-# Замените токен на свой от @BotFather (лучше через переменную окружения BOT_TOKEN)
-BOT_TOKEN = os.getenv("BOT_TOKEN", "9105868608:AAGLLboaaxfa0XTU0YLljcy7BTqMyNFtBUY")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
 
 # Путь к JSON-файлу на жёстком диске (рядом со скриптом)
-DATA_FILE = Path(__file__).resolve().parent / "user_data.json"
+DATA_FILE = BASE_DIR / "user_data.json"
 
 router = Router()
 
@@ -107,7 +105,6 @@ async def process_name(message: Message, state: FSMContext) -> None:
     await state.update_data(name=message.text.strip())
     await message.answer("Отлично! Какой у тебя любимый цвет?")
     await state.set_state(ProfileForm.color)
-    
 
 
 @router.message(ProfileForm.color, F.text)
@@ -130,7 +127,7 @@ async def process_direction(message: Message, state: FSMContext) -> None:
     await message.answer("И последнее: какое твоё любимое животное?")
     await state.set_state(ProfileForm.animal)
 
-    
+
 @router.message(ProfileForm.animal, F.text)
 async def process_animal(message: Message, state: FSMContext) -> None:
     form_data = await state.get_data()
@@ -143,7 +140,6 @@ async def process_animal(message: Message, state: FSMContext) -> None:
         "car": form_data.get("car", ""),
         "animal": message.text.strip(),
     }
-
 
     all_data = load_data()
     all_data[user_id] = profile
@@ -158,10 +154,14 @@ async def process_animal(message: Message, state: FSMContext) -> None:
 
 
 async def main() -> None:
-    if BOT_TOKEN == "":
-        raise ValueError("Укажи токен бота в BOT_TOKEN или переменной окружения BOT_TOKEN.")
+    if not BOT_TOKEN:
+        raise ValueError("Не найден BOT_TOKEN. Добавь BOT_TOKEN=... в файл .env рядом со скриптом.")
 
-    bot = Bot(token=BOT_TOKEN)
+    proxy = os.getenv("http_proxy") or (
+        "http://proxy.server:3128" if os.getenv("PYTHONANYWHERE_DOMAIN") else None
+    )
+    session = AiohttpSession(proxy=proxy) if proxy else None
+    bot = Bot(token=BOT_TOKEN, session=session)
     dp = Dispatcher()
     dp.include_router(router)
 
