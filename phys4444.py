@@ -10,7 +10,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import Message
 from aiogram.client.session.aiohttp import AiohttpSession 
-import AiohttpSession
+
 
 session = AiohttpSession("http://proxy.server:3128")
 bot = Bot(token="YOUR_BOT_TOKEN", session=session)
